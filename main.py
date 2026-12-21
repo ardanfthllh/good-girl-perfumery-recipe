@@ -33,8 +33,8 @@ def output_dir() -> Path:
 
 def main() -> None:
     text = ENTRY.strip()
-    if not 1 <= len(text) <= 1000:
-        raise ValueError(f"entry must be 1-1000 characters, got {len(text)}")
+    if not 1 <= len(text) <= 1000 or "patch-test" not in text:
+        raise ValueError(f"entry must be 1-1000 characters with patch-test safety, got {len(text)}")
     destination = output_dir()
     destination.mkdir(parents=True, exist_ok=True)
     target = destination / "entry.txt"
